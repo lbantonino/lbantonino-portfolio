@@ -185,6 +185,20 @@ function ProjectCard({
               <span className={styles.accessCode}>{project.accessCode}</span>
             </p>
           )}
+          {project.demo && (
+            <div className={styles.demo}>
+              <p className={styles.demoLabel}>{t.work.demo.label}</p>
+              <p className={styles.access}>
+                {t.work.demo.email}{" "}
+                <span className={styles.accessCode}>{project.demo.email}</span>
+              </p>
+              <p className={styles.access}>
+                {t.work.demo.password}{" "}
+                <span className={styles.accessCode}>{project.demo.password}</span>
+              </p>
+              <p className={styles.access}>{t.work.demo.note}</p>
+            </div>
+          )}
         </div>
       )}
     </Tag>

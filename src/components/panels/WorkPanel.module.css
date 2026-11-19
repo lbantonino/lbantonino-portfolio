@@ -169,7 +169,9 @@
 /* L'image prend la même part de la carte dans toutes les cartes d'un même
    format, le texte se range dessous dans la place qui reste : une carte au
    titre ou au texte plus long ne décale pas son image par rapport à sa
-   voisine. En portrait, cette part donne une image au format 3:4. */
+   voisine. En portrait, cette part donne une image au format 3:4. Une
+   carte au texte plus long (l'accès de démonstration de Coory) réduit
+   seulement sa propre image : `flex-shrink` lui rend la place nécessaire. */
 .portrait .media {
   flex: 0 1 80%;
 }
@@ -250,6 +252,25 @@
   color: var(--ink-strong);
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+/* Accès de démonstration : un petit bloc sous la description, séparé par
+   un filet, avec les identifiants lisibles d'un coup d'œil. */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin-top: 0.3em;
+  padding-top: 0.6em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demoLabel {
+  margin: 0 0 0.25em;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 /* ------------------------------ Mobile ------------------------------ */

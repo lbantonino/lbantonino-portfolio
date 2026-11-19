@@ -56,6 +56,12 @@ export type ProjectMeta = {
    * description, pour que les visiteurs puissent y entrer.
    */
   accessCode?: string;
+  /**
+   * Compte de démonstration partagé, affiché sous la description : les
+   * visiteurs entrent dans l'app sans s'inscrire. Le compte est protégé
+   * côté app (mot de passe figé, données remises à zéro chaque nuit).
+   */
+  demo?: { email: string; password: string };
   stack: string[];
   category: Category;
   /** Année de livraison. Laissée vide, elle n'est pas affichée. */
@@ -81,6 +87,9 @@ export const PROJECT_META: ProjectMeta[] = [
   {
     title: 'Coory',
     href: 'https://coory-beta.vercel.app/',
+    // Le même accès est affiché sur la page Coory du site de Synode : s'il
+    // change, le changer aux deux endroits.
+    demo: { email: 'demo@synode-agency.com', password: 'demo-synode' },
     img: '/projects/coory.png',
     imgMobile: '/projects/coory-mobile.png',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude'],

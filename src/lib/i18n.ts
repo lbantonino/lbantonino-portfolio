@@ -33,6 +33,8 @@ export type Copy = {
     explore: string;
     /** Libellé devant le code d'accès d'un projet protégé (`accessCode`). */
     accessCode: string;
+    /** Accès de démonstration d'un projet (`demo`) : libellés et consigne. */
+    demo: { label: string; email: string; password: string; note: string };
     /** Noms des flèches de la bande des projets, pour les lecteurs d'écran. */
     previous: string;
     next: string;
@@ -126,6 +128,12 @@ const EN: Copy = {
   work: {
     explore: "Explore",
     accessCode: "To get into this project, the access code is",
+    demo: {
+      label: "Demo access",
+      email: "Email",
+      password: "Password",
+      note: "AI assistant included. Shared account: don't enter any real data, everything is reset every night.",
+    },
     previous: "Previous projects",
     next: "Next projects",
     projects: [
@@ -286,6 +294,12 @@ const FR: Copy = {
   work: {
     explore: "Explorer",
     accessCode: "Pour entrer dans ce projet, le code d'accès est",
+    demo: {
+      label: "Accès de démonstration",
+      email: "Adresse",
+      password: "Mot de passe",
+      note: "Assistant IA inclus. Compte partagé\u00a0: n’y mettez aucune donnée réelle, tout est remis à zéro chaque nuit.",
+    },
     previous: "Projets précédents",
     next: "Projets suivants",
     projects: [
