@@ -141,7 +141,7 @@ const EN: Copy = {
         body: "App for sports coaches: athletes, programmes, schedule and payments, with an AI assistant whose every action the coach approves.",
       },
       {
-        body: "Website for Synode, the Brussels technology company I co-founded: custom solutions with built-in AI.",
+        body: "Website I built for an upcoming technology company: custom software solutions with built-in AI.",
       },
       {
         body: "Community platform for the BEHYBRID run club in Brussels: calendar, newsletter and member space.",
@@ -307,7 +307,7 @@ const FR: Copy = {
         body: "Application pour coachs sportifs\u00a0: sportifs, programmes, agenda et paiements, avec un assistant IA dont le coach valide chaque action.",
       },
       {
-        body: "Site de Synode, l'entreprise technologique que j'ai cofondée à Bruxelles\u00a0: solutions sur mesure, avec l'IA intégrée.",
+        body: "Site que j'ai construit pour une future entreprise technologique\u00a0: solutions informatiques sur mesure, avec l'IA intégrée.",
       },
       {
         body: "Plateforme du run club BEHYBRID à Bruxelles\u00a0: calendrier, newsletter et espace membre.",
