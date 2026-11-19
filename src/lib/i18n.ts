@@ -31,14 +31,13 @@ export type Copy = {
   pillars: Pillar[];
   work: {
     explore: string;
-    viewProject: string;
     /** Libellé devant le code d'accès d'un projet protégé (`accessCode`). */
     accessCode: string;
     /** Noms des flèches de la bande des projets, pour les lecteurs d'écran. */
     previous: string;
     next: string;
-    /** Un couple par projet, dans l'ordre de `PROJECT_META`. */
-    projects: { badges: string[]; body: string }[];
+    /** Un texte par projet, dans l'ordre de `PROJECT_META`. */
+    projects: { body: string }[];
   };
   about: {
     eyebrow: string;
@@ -126,34 +125,33 @@ const EN: Copy = {
   ],
   work: {
     explore: "Explore",
-    viewProject: "View project",
     accessCode: "To get into this project, the access code is",
     previous: "Previous projects",
     next: "Next projects",
     projects: [
       {
-        badges: ["Development", "Webdesign"],
+        body: "App for sports coaches: athletes, programmes, schedule and payments, with an AI assistant whose every action the coach approves.",
+      },
+      {
+        body: "Website for Synode, the Brussels technology company I co-founded: custom solutions with built-in AI.",
+      },
+      {
         body: "Community platform for the BEHYBRID run club in Brussels: calendar, newsletter and member space.",
       },
       {
-        badges: ["Development"],
+        body: "Agent that watches Brussels-Lisbon flight prices on its own and sends a Telegram alert whenever a new low appears.",
+      },
+      {
         body: "Site for a Belgian cleaning and facilities company: services, sectors served and quote requests.",
       },
       {
-        badges: ["Development"],
         body: "Site for an antiques dealer: appraisal and purchase of art objects, with free online valuation.",
       },
       {
-        badges: ["Development"],
-        body: "Streaming interface on the TMDB API: catalogue, live search, categories and recommendations.",
-      },
-      {
-        badges: ["Automate"],
         body: "Sorts incoming requests, drafts the reply and files it, without anyone opening the inbox.",
       },
       {
-        badges: ["Automate"],
-        body: "Agent that watches Brussels-Lisbon flight prices on its own and sends a Telegram alert whenever a new low appears.",
+        body: "Streaming interface on the TMDB API: catalogue, live search, categories and recommendations.",
       },
     ],
   },
@@ -287,34 +285,33 @@ const FR: Copy = {
   ],
   work: {
     explore: "Explorer",
-    viewProject: "Voir le projet",
     accessCode: "Pour entrer dans ce projet, le code d'accès est",
     previous: "Projets précédents",
     next: "Projets suivants",
     projects: [
       {
-        badges: ["Development", "Webdesign"],
-        body: "Plateforme du run club BEHYBRID à Bruxelles : calendrier, newsletter et espace membre.",
+        body: "Application pour coachs sportifs\u00a0: sportifs, programmes, agenda et paiements, avec un assistant IA dont le coach valide chaque action.",
       },
       {
-        badges: ["Development"],
-        body: "Site d'une société belge de nettoyage et de services : prestations, secteurs et devis.",
+        body: "Site de Synode, l'entreprise technologique que j'ai cofondée à Bruxelles\u00a0: solutions sur mesure, avec l'IA intégrée.",
       },
       {
-        badges: ["Development"],
-        body: "Site d'un antiquaire : expertise et achat d'objets d'art, avec estimation gratuite en ligne.",
+        body: "Plateforme du run club BEHYBRID à Bruxelles\u00a0: calendrier, newsletter et espace membre.",
       },
       {
-        badges: ["Development"],
-        body: "Interface de streaming sur l'API TMDB : catalogue, recherche en direct, catégories et recommandations.",
+        body: "Agent qui surveille seul le prix des vols Bruxelles-Lisbonne et envoie une alerte Telegram dès qu'un nouveau record tombe.",
       },
       {
-        badges: ["Automate"],
+        body: "Site d'une société belge de nettoyage et de services\u00a0: prestations, secteurs et devis.",
+      },
+      {
+        body: "Site d'un antiquaire\u00a0: expertise et achat d'objets d'art, avec estimation gratuite en ligne.",
+      },
+      {
         body: "Trie les demandes entrantes, rédige la réponse et la classe, sans que personne n'ouvre la boîte mail.",
       },
       {
-        badges: ["Automate"],
-        body: "Agent qui surveille seul le prix des vols Bruxelles-Lisbonne et envoie une alerte Telegram dès qu'un nouveau record tombe.",
+        body: "Interface de streaming sur l'API TMDB\u00a0: catalogue, recherche en direct, catégories et recommandations.",
       },
     ],
   },

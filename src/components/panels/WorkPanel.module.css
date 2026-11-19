@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------------
-   Projets : une mosaïque de cartes qui remplit un grand rectangle.
-   Les deux projets principaux occupent la première ligne, les trois
-   autres ferment le bloc en dessous.
+   Projets : une bande de colonnes qui défile sur le côté. Les projets
+   phares y sont en portrait, sur toute la hauteur ; les autres s'empilent
+   par deux, au format paysage. Trois colonnes se voient à la fois.
    ------------------------------------------------------------------ */
 
 .pane.pane {
   --u: min(1.05cqw, 1.78cqh);
 
   font-size: var(--u);
-  /* 7.5em en haut : la mosaïque commence 1.5em sous les flèches de la
+  /* 7.5em en haut : les cartes commencent 1.5em sous les flèches de la
      bande (dont le bas tombe à 5.975em), pour qu'elles respirent. */
   padding: 7.5em 2.6em 4.4em 9.5em;
   display: flex;
@@ -35,10 +35,11 @@
 }
 
 .track {
-  /* La mosaïque garde sa largeur d'avant : tout l'espace entre les marges
-     du panneau (100cqi = largeur de la bande), plafonné à 84em et centré. */
-  --mosaique: min(100cqi - 12.1em, 84em);
-  --reste: calc((100cqi - 12.1em - var(--mosaique)) / 2);
+  /* Largeur visible : tout l'espace entre les marges du panneau
+     (100cqi = largeur de la bande), plafonné à 84em et centré. Elle tient
+     trois colonnes. */
+  --visible: min(100cqi - 12.1em, 84em);
+  --reste: calc((100cqi - 12.1em - var(--visible)) / 2);
 
   display: flex;
   gap: 0.55em;
@@ -49,7 +50,7 @@
 
 /* Flèches de la bande, pour une souris sans défilement sur le côté.
    Centrées sur la hauteur de l'avatar de l'en-tête (2.15em + 5.05em / 2),
-   calées sur le bord droit de la mosaïque (même calcul que `--reste`,
+   calées sur le bord droit de la partie visible (même calcul que `--reste`,
    100cqw étant la largeur de la vitre, donc du panneau). */
 .fleches {
   position: absolute;
@@ -102,24 +103,26 @@
   cursor: default;
 }
 
-/* Projet après la mosaïque : une colonne pleine hauteur, de la largeur
-   d'une petite carte (deux colonnes sur six). */
+/* Une colonne de la bande : pleine hauteur, large d'un tiers de la partie
+   visible (392px sur un écran de 1440px). */
 .extra {
   flex: none;
-  width: calc((var(--mosaique) - 5 * 0.55em) / 3 + 0.55em);
+  width: calc((var(--visible) - 2 * 0.55em) / 3);
 }
 
-.grid {
-  flex: none;
-  width: var(--mosaique);
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  /* Six colonnes par quatre rangées : les spans des cinq cartes remplissent
-     exactement les 24 cases pour former un grand rectangle net. */
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  grid-auto-flow: row dense;
+/* Pile de deux projets dans une colonne : chaque carte fait la moitié de
+   la hauteur de la bande, un format paysage, donc un visuel en paysage
+   n'est pas rogné en portrait. */
+.pile {
+  display: flex;
+  flex-direction: column;
   gap: 0.55em;
+  height: 100%;
+}
+
+.stacked {
+  flex: 0 0 calc((100% - 0.55em) / 2);
+  min-height: 0;
 }
 
 /* ---------------------------- Carte projet ---------------------------- */
@@ -132,8 +135,6 @@
   background: rgba(255, 255, 255, 0.035);
   overflow: hidden;
   color: var(--ink);
-  grid-column: span var(--cols, 1);
-  grid-row: span var(--rows, 1);
   transition:
     border-color 0.35s ease,
     background 0.35s ease,
@@ -165,6 +166,20 @@
   overflow: hidden;
 }
 
+/* L'image prend la même part de la carte dans toutes les cartes d'un même
+   format, le texte se range dessous dans la place qui reste : une carte au
+   titre ou au texte plus long ne décale pas son image par rapport à sa
+   voisine. En portrait, cette part donne une image au format 3:4. */
+.portrait .media {
+  flex: 0 1 80%;
+}
+
+/* Dans les piles, une carte peut porter une ligne de plus (code d'accès) :
+   l'image y laisse un peu plus de place au texte. */
+.stacked .media {
+  flex: 0 1 62%;
+}
+
 .image {
   width: 100%;
   height: 100%;
@@ -193,59 +208,6 @@
       rgba(255, 255, 255, 0.012)
     );
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.badges {
-  position: absolute;
-  top: 1em;
-  left: 1em;
-  right: 8.5em;
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.45em;
-}
-
-.kind,
-.open {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.5em 0.95em;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(10, 11, 15, 0.5);
-  backdrop-filter: blur(16px);
-  font-size: 0.7em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #e6eaf1;
-  white-space: nowrap;
-}
-
-.kindDot {
-  width: 0.45em;
-  height: 0.45em;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-.open {
-  position: absolute;
-  top: 1em;
-  right: 1em;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  font-size: 0.74em;
-  color: var(--ink-soft);
-  transition:
-    color 0.3s ease,
-    background 0.3s ease;
-}
-
-.card[data-linked="true"]:hover .open {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: transparent;
-  color: #0a0b0f;
 }
 
 /* ------------------------------ Texte ------------------------------ */
@@ -326,7 +288,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .grid {
+  .pile {
     display: contents;
   }
 
@@ -339,7 +301,9 @@
     grid-row: span 1;
   }
 
-  .media {
+  .media,
+  .portrait .media,
+  .stacked .media {
     flex: 0 0 auto;
     aspect-ratio: 16 / 9;
   }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 import { PROJECT_META, type ProjectMeta } from "@/lib/content";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -15,11 +15,21 @@ type Props = {
 };
 
 /**
- * Les cinq premiers projets remplissent la mosaïque d'origine (ses 24 cases).
- * Les suivants s'alignent à sa droite, en colonnes pleine hauteur, et se
- * découvrent en faisant défiler la bande sur le côté.
+ * Colonnes de la bande, dans l'ordre de `PROJECT_META` (numéros des
+ * projets) : un projet en portrait occupe seul sa colonne, les autres
+ * s'empilent par deux au format paysage. Un projet paysage resté seul
+ * prend la colonne entière plutôt que de laisser un trou sous lui.
  */
-const MOSAIQUE = 5;
+const COLONNES: number[][] = [];
+PROJECT_META.forEach((project, index) => {
+  const derniere = COLONNES.at(-1);
+  const pileOuverte =
+    derniere &&
+    derniere.length === 1 &&
+    !PROJECT_META[derniere[0]].portrait;
+  if (!project.portrait && pileOuverte) derniere.push(index);
+  else COLONNES.push([index]);
+});
 
 /** Fait glisser la bande d'un projet vers la droite (1) ou la gauche (-1). */
 function avancerBande(bande: HTMLElement, sens: 1 | -1) {
@@ -57,15 +67,71 @@ function Chevron({ sens }: { sens: 1 | -1 }) {
   );
 }
 
+/** `fill` + `sizes` : Next ne sert que la largeur réellement occupée par la
+ *  carte, en WebP, au lieu du PNG d'origine. Sur ordinateur, une colonne
+ *  fait un tiers de la partie visible. */
+const SIZES = "(max-width: 900px) 92vw, (max-width: 1200px) 46vw, 30vw";
+
+/** Même seuil que le CSS : en dessous, les cartes s'empilent en 16:9. */
+const ECRAN_MOBILE = "(max-width: 1200px)";
+
+/**
+ * Visuel d'une carte. Avec un visuel mobile, un `<picture>` laisse le
+ * navigateur choisir selon la largeur de l'écran : il ne télécharge que
+ * l'image qu'il affiche (méthode « art direction » de la doc de Next).
+ */
+function ProjectImage({
+  project,
+  onError,
+}: {
+  project: ProjectMeta;
+  onError: () => void;
+}) {
+  if (!project.imgMobile) {
+    return (
+      <Image
+        src={project.img}
+        alt=""
+        fill
+        className={styles.image}
+        sizes={SIZES}
+        aria-hidden
+        onError={onError}
+      />
+    );
+  }
+
+  const commun = { alt: "", fill: true, sizes: SIZES };
+  const {
+    props: { srcSet: mobile },
+  } = getImageProps({ ...commun, src: project.imgMobile });
+  const { props } = getImageProps({ ...commun, src: project.img });
+
+  return (
+    <picture>
+      <source media={ECRAN_MOBILE} srcSet={mobile} sizes={SIZES} />
+      {/* Les props viennent de getImageProps : l'image reste optimisée par
+          Next, comme avec <Image>. */}
+      <img
+        {...props}
+        alt=""
+        className={styles.image}
+        aria-hidden
+        onError={onError}
+      />
+    </picture>
+  );
+}
+
 function ProjectCard({
   project,
   index,
-  extra = false,
+  stacked = false,
 }: {
   project: ProjectMeta;
   index: number;
-  /** Carte rangée après la mosaïque, dans la partie qui défile. */
-  extra?: boolean;
+  /** Carte d'une pile de deux : la pile porte la largeur de la colonne. */
+  stacked?: boolean;
 }) {
   const { t } = useLanguage();
   const copy = t.work.projects[index];
@@ -89,52 +155,22 @@ function ProjectCard({
   return (
     <Tag
       {...linkProps}
-      className={extra ? `${styles.card} ${styles.extra}` : styles.card}
-      data-linked={linked}
-      style={
-        {
-          "--fx-i": index,
-          "--cols": project.cols,
-          "--rows": project.rows,
-        } as React.CSSProperties
+      className={
+        stacked
+          ? `${styles.card} ${styles.stacked}`
+          : project.portrait
+            ? `${styles.card} ${styles.extra} ${styles.portrait}`
+            : `${styles.card} ${styles.extra}`
       }
+      data-linked={linked}
+      style={{ "--fx-i": index } as React.CSSProperties}
       data-fx
     >
       <div className={styles.media}>
         {hasImage ? (
-          // `fill` + `sizes` : Next ne sert que la largeur réellement
-          // occupée par la carte, en WebP, au lieu du PNG d'origine.
-          <Image
-            src={project.img}
-            alt=""
-            fill
-            className={styles.image}
-            sizes={
-              // Une carte après la mosaïque est étroite sur ordinateur.
-              extra
-                ? "(max-width: 900px) 92vw, (max-width: 1200px) 46vw, 30vw"
-                : "(max-width: 900px) 92vw, (max-width: 1200px) 46vw, 38vw"
-            }
-            aria-hidden
-            onError={() => setHasImage(false)}
-          />
+          <ProjectImage project={project} onError={() => setHasImage(false)} />
         ) : (
           <span className={styles.mediaEmpty} aria-hidden />
-        )}
-
-        <div className={styles.badges}>
-          {copy.badges.map((badge) => (
-            <span key={badge} className={styles.kind}>
-              <span className={styles.kindDot} aria-hidden />
-              {badge}
-            </span>
-          ))}
-        </div>
-
-        {linked && (
-          <span className={styles.open}>
-            {t.work.viewProject} <span aria-hidden>↗</span>
-          </span>
         )}
       </div>
 
@@ -241,20 +277,32 @@ export default function WorkPanel({ className, header, isActive }: Props) {
         className={`${styles.rail} no-scrollbar`}
       >
         <div className={styles.track}>
-          <div className={styles.grid}>
-            {PROJECT_META.slice(0, MOSAIQUE).map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
-            ))}
-          </div>
+          {COLONNES.map((colonne) => {
+            if (colonne.length === 1) {
+              const index = colonne[0];
+              const project = PROJECT_META[index];
+              return (
+                <ProjectCard
+                  key={project.title || `place-${index}`}
+                  project={project}
+                  index={index}
+                />
+              );
+            }
 
-          {PROJECT_META.slice(MOSAIQUE).map((project, i) => (
-            <ProjectCard
-              key={project.title || `place-${MOSAIQUE + i}`}
-              project={project}
-              index={MOSAIQUE + i}
-              extra
-            />
-          ))}
+            return (
+              <div key={`pile-${colonne[0]}`} className={`${styles.extra} ${styles.pile}`}>
+                {colonne.map((index) => (
+                  <ProjectCard
+                    key={PROJECT_META[index].title || `place-${index}`}
+                    project={PROJECT_META[index]}
+                    index={index}
+                    stacked
+                  />
+                ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

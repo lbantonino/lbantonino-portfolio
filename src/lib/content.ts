@@ -46,6 +46,12 @@ export type ProjectMeta = {
   /** Visuel de la carte. Vide : la carte affiche un cadre nu. */
   img: string;
   /**
+   * Visuel propre au téléphone et à la tablette (sous 1200px de large, là
+   * où les cartes passent en 16:9) : 1672 × 941 px. Absent, `img` sert
+   * partout.
+   */
+  imgMobile?: string;
+  /**
    * Code de la page du projet quand elle est protégée : affiché sous la
    * description, pour que les visiteurs puissent y entrer.
    */
@@ -54,32 +60,59 @@ export type ProjectMeta = {
   category: Category;
   /** Année de livraison. Laissée vide, elle n'est pas affichée. */
   /**
-   * Encombrement dans la mosaïque, en cases (6 colonnes par 4 rangées).
-   * Seuls les cinq premiers projets y entrent, et leurs cases doivent
-   * remplir exactement les 24 de la grille. Les suivants se rangent en
-   * colonnes à droite de la mosaïque : ces deux valeurs ne servent pas.
+   * Projet phare : sa carte occupe seule une colonne, sur toute la hauteur,
+   * avec un visuel en portrait (1200 × 1600 px, format 3:4). Sans ce
+   * drapeau, les projets s'empilent par deux dans une colonne, avec un
+   * visuel en paysage (1672 × 941 px).
    */
-  cols?: 1 | 2 | 3;
-  rows?: 1 | 2 | 3;
+  portrait?: boolean;
 };
 
 /**
  * Ordre de référence des projets : les textes traduits suivent le même.
+ * Les projets phares (`portrait`) viennent en premier ; les suivants
+ * s'empilent par deux, le premier de chaque paire au-dessus.
  *
  * À COMPLÉTER :
- *  - `img` est vide partout, les cartes attendent leurs captures.
  *  - les `stack` des deux sites clients ne contiennent que ce qui est
  *    observable depuis le site publié.
  */
 export const PROJECT_META: ProjectMeta[] = [
+  {
+    title: 'Coory',
+    href: 'https://coory-beta.vercel.app/',
+    img: '/projects/coory.png',
+    imgMobile: '/projects/coory-mobile.png',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude'],
+    portrait: true,
+    category: 'app',
+  },
+  {
+    title: 'Synode',
+    href: 'https://synode-agency.com/',
+    img: '/projects/synode.png',
+    imgMobile: '/projects/synode-mobile.png',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    portrait: true,
+    category: 'web',
+  },
   {
     title: 'BEHYBRID Run Club',
     href: 'https://behybridrunclub.com/',
     img: '/projects/behybrid.png',
     stack: ['Next.js', 'TypeScript', 'Supabase'],
     category: 'web',
-    cols: 3,
-    rows: 2,
+  },
+  {
+    title: 'Escale IA',
+    // Adresse provisoire : elle changera en mars 2027.
+    href: 'https://lisbonia.vercel.app/',
+    // Visuel en portrait : la carte en montre la bande du milieu (ordinateur
+    // et téléphone), comme elle le faisait déjà sur téléphone.
+    img: '/projects/escale-ia.png',
+    accessCode: 'Antonino12345',
+    stack: ['TypeScript', 'Node.js', 'GitHub Actions', 'Telegram'],
+    category: 'automation',
   },
   {
     title: 'Group Cleaning & Services',
@@ -87,8 +120,6 @@ export const PROJECT_META: ProjectMeta[] = [
     img: '/projects/groupservices.png',
     stack: ['WordPress'],
     category: 'web',
-    cols: 3,
-    rows: 2,
   },
   {
     title: 'Baert Antiquités',
@@ -96,17 +127,6 @@ export const PROJECT_META: ProjectMeta[] = [
     img: '/projects/baert-antiquites.png',
     stack: ['WordPress'],
     category: 'web',
-    cols: 2,
-    rows: 2,
-  },
-  {
-    title: 'BeMovies',
-    href: 'https://lbantonino.github.io/BeMovies/',
-    img: '/projects/bemovies.png',
-    stack: ['TMDB', 'JS', 'SwiperJS'],
-    category: 'app',
-    cols: 2,
-    rows: 2,
   },
   {
     title: 'Inbox Triage',
@@ -115,18 +135,12 @@ export const PROJECT_META: ProjectMeta[] = [
     img: '/projects/automate.png',
     stack: ['Next.js', 'TypeScript', 'Gemini'],
     category: 'automation',
-    cols: 2,
-    rows: 2,
   },
   {
-    // Après la mosaïque : colonne pleine hauteur, sans `cols` ni `rows`.
-    title: 'Escale IA',
-    // Adresse provisoire : elle changera en mars 2027.
-    href: 'https://lisbonia.vercel.app/',
-    // Visuel en portrait : il remplit la carte haute à droite de la mosaïque.
-    img: '/projects/escale-ia.png',
-    accessCode: 'Antonino12345',
-    stack: ['TypeScript', 'Node.js', 'GitHub Actions', 'Telegram'],
-    category: 'automation',
+    title: 'BeMovies',
+    href: 'https://lbantonino.github.io/BeMovies/',
+    img: '/projects/bemovies.png',
+    stack: ['TMDB', 'JS', 'SwiperJS'],
+    category: 'app',
   },
 ];
