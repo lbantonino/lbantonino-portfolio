@@ -10,9 +10,3 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
-
-# Notes et fichiers de travail : ils restent en local, hors du dépôt
-/portfolio-a-faire.md
-/design/
-/CLAUDE.md
-/AGENTS.md
