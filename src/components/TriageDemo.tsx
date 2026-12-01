@@ -18,7 +18,7 @@ const TEXTES = {
     eyebrow: "Démonstration en direct",
     titre: ["Une demande arrive.", "Personne n'ouvre la boîte."],
     intro:
-      "Écrivez le message que vous m'enverriez, ou choisissez un exemple. Il sera classé, une réponse sera rédigée et l'action à mener sera décidée. Rien n'est enregistré.",
+      "Écrivez le message que vous m'enverriez, ou choisissez un exemple. Il sera classé, une réponse sera rédigée et l'action à mener sera décidée. N'y mettez aucune donnée personnelle.",
     exemples: "Exemples",
     champ: "Le message reçu",
     placeholder:
@@ -40,7 +40,10 @@ const TEXTES = {
     moteurIa: "Analysé par le modèle",
     moteurRegles:
       "Modèle indisponible : classement de secours par règles, toujours fonctionnel",
-    note: "Les messages de cette démonstration sont analysés puis oubliés. Aucune donnée n'est conservée.",
+    // Offre gratuite de Gemini : Google peut se servir des textes reçus.
+    // Même information dans la page /legal (décision du 01/12/2026).
+    note: "Ce site n'enregistre pas vos messages, mais ils sont analysés par Gemini de Google, qui peut s'en servir pour améliorer ses services.",
+    noteLien: "En savoir plus",
     categories: {
       prospect: "Prospect",
       question: "Question",
@@ -55,7 +58,7 @@ const TEXTES = {
     eyebrow: "Live demo",
     titre: ["A request comes in.", "Nobody opens the inbox."],
     intro:
-      "Write the message you would send me, or pick an example. It gets sorted, a reply is drafted and the next action is decided. Nothing is stored.",
+      "Write the message you would send me, or pick an example. It gets sorted, a reply is drafted and the next action is decided. Don't include any personal information.",
     exemples: "Examples",
     champ: "Incoming message",
     placeholder:
@@ -77,7 +80,8 @@ const TEXTES = {
     moteurIa: "Analysed by the model",
     moteurRegles:
       "Model unavailable: fallback rule-based sorting, still working",
-    note: "Messages in this demo are analysed then forgotten. Nothing is stored.",
+    note: "This site doesn't store your messages, but they are analysed by Google's Gemini, which may use them to improve its services.",
+    noteLien: "Learn more",
     categories: {
       prospect: "Lead",
       question: "Question",
@@ -262,7 +266,9 @@ export default function TriageDemo() {
 
           <section className={styles.resultat} aria-live="polite">
             {!resultat && etat !== "envoi" && (
-              <p className={styles.attente}>{t.note}</p>
+              <p className={styles.attente}>
+                {t.note} <Link href="/legal">{t.noteLien}</Link>
+              </p>
             )}
 
             {etat === "envoi" && (

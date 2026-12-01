@@ -259,6 +259,18 @@
   text-align: center;
 }
 
+.attente a {
+  color: var(--ink-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.attente a:hover,
+.attente a:focus-visible {
+  color: var(--ink-strong);
+}
+
 /* Trois points qui pulsent pendant l'analyse. */
 .chargement {
   margin: auto;
