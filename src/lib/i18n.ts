@@ -78,6 +78,10 @@ export type Copy = {
     noteError: string;
     /** Objet du courriel, `{name}` est remplacé par le nom saisi. */
     mailSubject: string;
+    /** Crédit du site, suivi du lien « Synode Agency » (décision du 01/12/2026). */
+    creditBefore: string;
+    /** Lien vers la page /legal. */
+    legal: string;
   };
 };
 
@@ -245,6 +249,8 @@ const EN: Copy = {
     noteSent: "Got it — I'll get back to you shortly.",
     noteError: "Something went wrong. Write to me directly at {email}.",
     mailSubject: "New project — {name}",
+    creditBefore: "Developed by Antonino of",
+    legal: "Legal notice & privacy",
   },
 };
 
@@ -411,6 +417,8 @@ const FR: Copy = {
     noteSent: "Bien reçu, je reviens vers vous rapidement.",
     noteError: "L'envoi a échoué. Écrivez-moi directement à {email}.",
     mailSubject: "Nouveau projet — {name}",
+    creditBefore: "Développé par Antonino de",
+    legal: "Mentions légales & confidentialité",
   },
 };
 

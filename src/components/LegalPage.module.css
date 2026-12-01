@@ -1,0 +1,151 @@
+/* Page /legal : même cadre que la démo /triage (fond, largeur, lien de
+   retour, en-tête), avec une colonne de lecture pour le texte. */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 5vw, 48px)
+    clamp(48px, 8vw, 96px);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.inner {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: clamp(24px, 4vw, 44px);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  transition: color 0.3s ease;
+}
+
+.retour:hover,
+.retour:focus-visible {
+  color: var(--ink-strong);
+}
+
+/* ------------------------------- En-tête ------------------------------- */
+
+.entete {
+  margin-bottom: clamp(34px, 5vw, 56px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.titre {
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+.titreLigne {
+  display: block;
+}
+
+.titreFaded {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.intro {
+  max-width: 29.5rem;
+  margin: 20px 0 0;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ------------------------------ Sections ------------------------------ */
+
+.section {
+  padding: clamp(22px, 3vw, 30px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sectionTitre {
+  margin-bottom: 14px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.texte {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.texte:last-child {
+  margin-bottom: 0;
+}
+
+.lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.texte + .lignes {
+  margin-top: 16px;
+}
+
+/* Libellé à gauche, valeur à droite ; empilés sur téléphone. */
+.ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 4px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ligne dt {
+  color: var(--ink-dim);
+}
+
+.ligne dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lien {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 240, 206, 0.5);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.lien:hover,
+.lien:focus-visible {
+  text-decoration-color: var(--accent);
+}
+
+.maj {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  padding-top: clamp(22px, 3vw, 30px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: var(--ink-faint);
+}

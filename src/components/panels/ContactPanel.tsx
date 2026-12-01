@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type { ReactNode } from "react";
 
@@ -125,6 +126,18 @@ export default function ContactPanel({ className, header, isActive }: Props) {
               </a>
             )}
           </div>
+
+          {/* Crédit et mentions légales : le site n'a pas de pied de page,
+              ils vivent ici, sous les coordonnées. Lien sans `nofollow`
+              vers l'agence, voulu (décision du 01/12/2026). */}
+          <p className={styles.mentions}>
+            {t.contact.creditBefore}{" "}
+            <a href="https://synode-agency.com/" target="_blank" rel="noopener">
+              Synode Agency
+            </a>
+            {" · "}
+            <Link href="/legal">{t.contact.legal}</Link>
+          </p>
         </div>
 
         <form

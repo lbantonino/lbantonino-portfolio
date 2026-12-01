@@ -64,6 +64,7 @@ Le projet n'a aucune dépendance en dehors de Next.js et React. Les appels à Ge
 - Champ piège invisible contre les robots : s'il est rempli, le formulaire affiche un succès sans rien envoyer.
 - Messages d'état pendant l'envoi, après le succès et en cas d'échec. En cas d'échec, le message invite à écrire directement à l'adresse affichée.
 - Liens directs vers l'e-mail et le téléphone. La ligne du téléphone n'apparaît que si un numéro est renseigné.
+- Sous les coordonnées : le crédit « Developed by Antonino of Synode Agency », avec un lien vers [synode-agency.com](https://synode-agency.com/), et le lien vers la page `/legal`.
 
 ### Bilingue anglais et français
 
@@ -82,6 +83,10 @@ Une page autonome montre une automatisation concrète : le tri des demandes qui 
 5. Une mention indique qui a produit le résultat : le modèle, ou le classement de secours.
 
 Si Gemini n'est pas joignable (pas de clé, quota épuisé, panne, délai dépassé, réponse illisible), un classement par règles prend le relais. La démonstration répond donc toujours. Le site n'enregistre ni le message ni le résultat.
+
+### Mentions légales et confidentialité (`/legal`)
+
+Une page autonome et bilingue réunit les mentions légales (éditeur, développement par Synode Agency, hébergeur, propriété intellectuelle) et la politique de confidentialité : formulaire de contact, démonstration `/triage`, absence de cookie et de mesure d'audience, droits des visiteurs. Ce qu'elle décrit vient du code : si un service tiers s'ajoute, la page doit suivre.
 
 ### Partage et référencement
 
@@ -108,6 +113,7 @@ Si Gemini n'est pas joignable (pas de clé, quota épuisé, panne, délai dépas
 
 - `src/app/page.tsx` rend un seul composant client, `Portfolio`, qui gère le défilement et contient les quatre sections (`src/components/panels/`).
 - `src/app/triage/page.tsx` rend la démonstration. `src/app/api/triage/route.ts` est la seule route serveur du projet.
+- `src/app/legal/page.tsx` rend les mentions légales et la confidentialité (`LegalPage.tsx`).
 - Le contenu est séparé du code : les textes vivent dans `src/lib/i18n.ts`, les données qui ne se traduisent pas (projets, liens, visuels) dans `src/lib/content.ts`.
 
 ### Contenu et traduction
@@ -115,7 +121,7 @@ Si Gemini n'est pas joignable (pas de clé, quota épuisé, panne, délai dépas
 - `i18n.ts` définit un type `Copy` et deux objets, `EN` et `FR`, qui le respectent. TypeScript signale donc toute clé oubliée dans l'une des deux langues.
 - `content.ts` contient la liste des projets (`PROJECT_META`) : titre, lien, visuels, technologies, catégorie et format. Les textes des projets, dans `i18n.ts` (`work.projects`), suivent le même ordre.
 - La langue courante vit dans un petit store hors de React, lu par `useSyncExternalStore` (`src/hooks/useLanguage.ts`). Aucun fournisseur de contexte n'est nécessaire. Le serveur rend la page en anglais, puis le navigateur applique la langue mémorisée ou détectée.
-- Les textes de `/triage` restent dans `TriageDemo.tsx` : la page est autonome, son vocabulaire n'alourdit pas le dictionnaire du site.
+- Les textes de `/triage` restent dans `TriageDemo.tsx`, ceux de `/legal` dans `LegalPage.tsx` : ces pages sont autonomes, leur vocabulaire n'alourdit pas le dictionnaire du site.
 
 ### Démonstration de tri
 
