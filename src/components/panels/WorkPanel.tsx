@@ -179,6 +179,9 @@ function ProjectCard({
         <div className={styles.body}>
           <h3 className={styles.title}>{project.title}</h3>
           <p className={styles.text}>{copy.body}</p>
+          {project.synode && (
+            <p className={styles.access}>{t.work.synodeCredit}</p>
+          )}
           {project.accessCode && (
             <p className={styles.access}>
               {t.work.accessCode}{" "}

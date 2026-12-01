@@ -62,6 +62,11 @@ export type ProjectMeta = {
    * côté app (mot de passe figé, données remises à zéro chaque nuit).
    */
   demo?: { email: string; password: string };
+  /**
+   * Projet développé avec Killian au sein de l'agence Synode : affiche la
+   * ligne de crédit (`work.synodeCredit`) sous la description.
+   */
+  synode?: boolean;
   stack: string[];
   category: Category;
   /** Année de livraison. Laissée vide, elle n'est pas affichée. */
@@ -92,6 +97,7 @@ export const PROJECT_META: ProjectMeta[] = [
     demo: { email: 'demo@synode-agency.com', password: 'demo-synode' },
     img: '/projects/coory.png',
     imgMobile: '/projects/coory-mobile.png',
+    synode: true,
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude'],
     portrait: true,
     category: 'app',
@@ -101,6 +107,7 @@ export const PROJECT_META: ProjectMeta[] = [
     href: 'https://synode-agency.com/',
     img: '/projects/synode.png',
     imgMobile: '/projects/synode-mobile.png',
+    synode: true,
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     portrait: true,
     category: 'web',

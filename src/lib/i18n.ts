@@ -35,6 +35,8 @@ export type Copy = {
     accessCode: string;
     /** Accès de démonstration d'un projet (`demo`) : libellés et consigne. */
     demo: { label: string; email: string; password: string; note: string };
+    /** Crédit des projets faits au sein de l'agence Synode (`synode`). */
+    synodeCredit: string;
     /** Noms des flèches de la bande des projets, pour les lecteurs d'écran. */
     previous: string;
     next: string;
@@ -134,6 +136,7 @@ const EN: Copy = {
       password: "Password",
       note: "AI assistant included. Shared account: don't enter any real data, everything is reset every night.",
     },
+    synodeCredit: "Developed by Antonino and Killian of Synode Agency.",
     previous: "Previous projects",
     next: "Next projects",
     projects: [
@@ -141,7 +144,7 @@ const EN: Copy = {
         body: "App for sports coaches: athletes, programmes, schedule and payments, with an AI assistant whose every action the coach approves.",
       },
       {
-        body: "Website I built for an upcoming technology company: custom software solutions with built-in AI.",
+        body: "Website of Synode Agency, a software development & AI agency in Brussels: custom solutions with built-in AI.",
       },
       {
         body: "Community platform for the BEHYBRID run club in Brussels: calendar, newsletter and member space.",
@@ -300,6 +303,7 @@ const FR: Copy = {
       password: "Mot de passe",
       note: "Assistant IA inclus. Compte partagé\u00a0: n’y mettez aucune donnée réelle, tout est remis à zéro chaque nuit.",
     },
+    synodeCredit: "Développé par Antonino et Killian de Synode Agency.",
     previous: "Projets précédents",
     next: "Projets suivants",
     projects: [
@@ -307,7 +311,7 @@ const FR: Copy = {
         body: "Application pour coachs sportifs\u00a0: sportifs, programmes, agenda et paiements, avec un assistant IA dont le coach valide chaque action.",
       },
       {
-        body: "Site que j'ai construit pour une future entreprise technologique\u00a0: solutions informatiques sur mesure, avec l'IA intégrée.",
+        body: "Site de Synode Agency, agence de développement logiciel & IA à Bruxelles\u00a0: solutions sur mesure, avec l'IA intégrée.",
       },
       {
         body: "Plateforme du run club BEHYBRID à Bruxelles\u00a0: calendrier, newsletter et espace membre.",
