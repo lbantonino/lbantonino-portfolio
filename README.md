@@ -64,7 +64,7 @@ Le projet n'a aucune dépendance en dehors de Next.js et React. Les appels à Ge
 - Champ piège invisible contre les robots : s'il est rempli, le formulaire affiche un succès sans rien envoyer.
 - Messages d'état pendant l'envoi, après le succès et en cas d'échec. En cas d'échec, le message invite à écrire directement à l'adresse affichée.
 - Liens directs vers l'e-mail et le téléphone. La ligne du téléphone n'apparaît que si un numéro est renseigné.
-- Sous les coordonnées : le crédit « Developed by Antonino of Synode Agency », avec un lien vers [synode-agency.com](https://synode-agency.com/), et le lien vers la page `/legal`.
+- Sous les coordonnées : le crédit « Developed by Synode Agency », avec un lien vers [synode-agency.com](https://synode-agency.com/), et le lien vers la page `/legal`.
 
 ### Bilingue anglais et français
 

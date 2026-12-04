@@ -23,8 +23,8 @@ import styles from "./LegalPage.module.css";
  *  - aucun cookie, aucune mesure d'audience (voir la CSP de next.config.ts).
  * Si l'un de ces points change, mettre cette page à jour.
  *
- * Crédit « Synode Agency » (décision d'Antonino du 01/12/2026) : sur son
- * propre site, « Developed by Antonino of Synode Agency ».
+ * Crédit « Developed by Synode Agency », sans prénoms (décision d'Antonino
+ * du 04/12/2026), comme sur les autres sites.
  */
 
 const EDITEUR = "Antonino Lo Bianco";
@@ -83,13 +83,12 @@ const TEXTES: Record<
         titre: "Développement du site",
         texte: [
           <>
-            Ce site a été développé par Antonino de {AGENCE.nom}, agence de
+            Ce site a été développé par {AGENCE.nom}, agence de
             développement logiciel &amp; IA à Bruxelles.
           </>,
         ],
         lignes: [
           { label: "Agence", value: AGENCE.nom },
-          { label: "Développé par", value: "Antonino" },
           { label: "Site", value: lienAgence },
         ],
       },
@@ -209,13 +208,12 @@ const TEXTES: Record<
         titre: "Website development",
         texte: [
           <>
-            This website was developed by Antonino of {AGENCE.nom}, a software
+            This website was developed by {AGENCE.nom}, a software
             development &amp; AI agency in Brussels.
           </>,
         ],
         lignes: [
           { label: "Agency", value: AGENCE.nom },
-          { label: "Developed by", value: "Antonino" },
           { label: "Website", value: lienAgence },
         ],
       },

@@ -78,7 +78,7 @@ export type Copy = {
     noteError: string;
     /** Objet du courriel, `{name}` est remplacé par le nom saisi. */
     mailSubject: string;
-    /** Crédit du site, suivi du lien « Synode Agency » (décision du 01/12/2026). */
+    /** Crédit du site, suivi du lien « Synode Agency » (sans prénoms depuis le 04/12/2026). */
     creditBefore: string;
     /** Lien vers la page /legal. */
     legal: string;
@@ -140,7 +140,7 @@ const EN: Copy = {
       password: "Password",
       note: "AI assistant included. Shared account: don't enter any real data, everything is reset every night.",
     },
-    synodeCredit: "Developed by Antonino and Killian of Synode Agency.",
+    synodeCredit: "Developed by Synode Agency.",
     previous: "Previous projects",
     next: "Next projects",
     projects: [
@@ -249,7 +249,7 @@ const EN: Copy = {
     noteSent: "Got it — I'll get back to you shortly.",
     noteError: "Something went wrong. Write to me directly at {email}.",
     mailSubject: "New project — {name}",
-    creditBefore: "Developed by Antonino of",
+    creditBefore: "Developed by",
     legal: "Legal notice & privacy",
   },
 };
@@ -309,7 +309,7 @@ const FR: Copy = {
       password: "Mot de passe",
       note: "Assistant IA inclus. Compte partagé\u00a0: n’y mettez aucune donnée réelle, tout est remis à zéro chaque nuit.",
     },
-    synodeCredit: "Développé par Antonino et Killian de Synode Agency.",
+    synodeCredit: "Développé par Synode Agency.",
     previous: "Projets précédents",
     next: "Projets suivants",
     projects: [
@@ -417,7 +417,7 @@ const FR: Copy = {
     noteSent: "Bien reçu, je reviens vers vous rapidement.",
     noteError: "L'envoi a échoué. Écrivez-moi directement à {email}.",
     mailSubject: "Nouveau projet — {name}",
-    creditBefore: "Développé par Antonino de",
+    creditBefore: "Développé par",
     legal: "Mentions légales & confidentialité",
   },
 };

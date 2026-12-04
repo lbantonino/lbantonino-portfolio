@@ -63,8 +63,8 @@ export type ProjectMeta = {
    */
   demo?: { email: string; password: string };
   /**
-   * Projet développé avec Killian au sein de l'agence Synode : affiche la
-   * ligne de crédit (`work.synodeCredit`) sous la description.
+   * Projet développé par Synode Agency : affiche la ligne de crédit
+   * (`work.synodeCredit`, « Developed by Synode Agency ») sous la description.
    */
   synode?: boolean;
   stack: string[];
