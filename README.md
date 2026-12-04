@@ -45,7 +45,7 @@ Le projet n'a aucune dépendance en dehors de Next.js et React. Les appels à Ge
 
 ### Projets
 
-- Bande horizontale de cartes. Un projet phare occupe seul une colonne, avec un visuel en portrait (3:4). Les autres s'empilent par deux, avec un visuel en paysage. Un projet resté seul prend la colonne entière.
+- Bande horizontale de cartes. Un projet phare occupe seul une colonne : son image prend 60 % de la carte, à peu près un carré, et la même taille pour tous les projets phares ; le texte se range dessous. Les autres s'empilent par deux, avec un visuel en paysage. Un projet resté seul prend la colonne entière.
 - Flèches précédent et suivant, désactivées au bout de la bande et masquées quand rien ne dépasse. La molette verticale garde son rôle : changer de section.
 - Sous 1200 px, les cartes s'empilent au format 16:9. Un projet peut alors afficher un visuel dédié au téléphone et à la tablette.
 - Une carte peut afficher un code d'accès ou un compte de démonstration, pour les projets protégés.
@@ -255,7 +255,7 @@ Aucune des deux n'est indispensable pour lancer le site en local.
 - **Un texte** : `src/lib/i18n.ts`. Les deux langues y sont côte à côte, rien ne peut être oublié.
 - **Un lien ou un réseau social** : `src/lib/content.ts`.
 - **Un projet** : ajouter une entrée dans `PROJECT_META` (`content.ts`) et son texte dans `work.projects`, dans les deux langues (`i18n.ts`), à la même position. Les projets phares (`portrait: true`) viennent en premier.
-- **Les visuels**, dans `public/projects/` : 1200 × 1600 px pour un projet phare en portrait, 1672 × 941 px pour une carte en paysage et pour le visuel mobile (`imgMobile`).
+- **Les visuels**, dans `public/projects/` : un carré (ou un 3:4, recadré en haut et en bas) d'au moins 1100 px de large pour un projet phare, 1672 × 941 px pour une carte en paysage et pour le visuel mobile (`imgMobile`).
 
 ## Déploiement
 

@@ -103,10 +103,12 @@ export const PROJECT_META: ProjectMeta[] = [
     category: 'app',
   },
   {
-    title: 'Synode',
+    title: 'Synode Agency',
     href: 'https://synode-agency.com/',
-    img: '/projects/synode.png',
-    imgMobile: '/projects/synode-mobile.png',
+    // Capture du site du 04/12/2026 : carré (la zone d'image des cartes
+    // portrait est presque carrée) et 16:9 recadré sur l'accueil.
+    img: '/projects/synode-agency.png',
+    imgMobile: '/projects/synode-agency-mobile.png',
     synode: true,
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     portrait: true,

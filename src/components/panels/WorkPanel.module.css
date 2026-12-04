@@ -169,11 +169,13 @@
 /* L'image prend la même part de la carte dans toutes les cartes d'un même
    format, le texte se range dessous dans la place qui reste : une carte au
    titre ou au texte plus long ne décale pas son image par rapport à sa
-   voisine. En portrait, cette part donne une image au format 3:4. Une
-   carte au texte plus long (l'accès de démonstration de Coory) réduit
-   seulement sa propre image : `flex-shrink` lui rend la place nécessaire. */
+   voisine. En portrait, 60 % : la place qu'il faut au texte de Coory et à
+   son accès de démonstration (mesuré à 61-63 % de 1280 à 1920 px de
+   large). Les deux cartes portrait ont ainsi la même image, au pixel près
+   (décision d'Antonino du 04/12/2026) ; le texte plus long de Synode Agency
+   remplit la même place. `flex-shrink` reste en filet de sécurité. */
 .portrait .media {
-  flex: 0 1 80%;
+  flex: 0 1 60%;
 }
 
 /* Dans les piles, une carte peut porter une ligne de plus (code d'accès) :

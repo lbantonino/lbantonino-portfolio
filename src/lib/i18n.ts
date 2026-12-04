@@ -148,7 +148,7 @@ const EN: Copy = {
         body: "App for sports coaches: athletes, programmes, schedule and payments, with an AI assistant whose every action the coach approves.",
       },
       {
-        body: "Website of Synode Agency, a software development & AI agency in Brussels: custom solutions with built-in AI.",
+        body: "Website of Synode Agency, a software development & AI agency in Brussels. It presents the agency's four areas of expertise, each with its own page: software development, AI & automation, systems integration, websites & mobile apps. Case studies walk through real projects such as Nexus and Coory, and visitors can book a call straight from the contact page. Fully in French and English.",
       },
       {
         body: "Community platform for the BEHYBRID run club in Brussels: calendar, newsletter and member space.",
@@ -317,7 +317,7 @@ const FR: Copy = {
         body: "Application pour coachs sportifs\u00a0: sportifs, programmes, agenda et paiements, avec un assistant IA dont le coach valide chaque action.",
       },
       {
-        body: "Site de Synode Agency, agence de développement logiciel & IA à Bruxelles\u00a0: solutions sur mesure, avec l'IA intégrée.",
+        body: "Site de Synode Agency, agence de développement logiciel & IA à Bruxelles. Il présente ses quatre métiers, chacun sur sa page\u00a0: développement logiciel, intelligence artificielle & automatisation, intégration de systèmes connectés, sites web & applications mobiles. Les réalisations détaillent de vrais projets, comme Nexus et Coory, et un rendez-vous se réserve directement depuis la page Contact. Entièrement en français et en anglais.",
       },
       {
         body: "Plateforme du run club BEHYBRID à Bruxelles\u00a0: calendrier, newsletter et espace membre.",
