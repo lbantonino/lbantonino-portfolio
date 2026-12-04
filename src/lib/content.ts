@@ -105,10 +105,12 @@ export const PROJECT_META: ProjectMeta[] = [
   {
     title: 'Synode Agency',
     href: 'https://synode-agency.com/',
-    // Capture du site du 04/12/2026 : carré (la zone d'image des cartes
-    // portrait est presque carrée) et 16:9 recadré sur l'accueil.
-    img: '/projects/synode-agency.png',
-    imgMobile: '/projects/synode-agency-mobile.png',
+    // Montage du site du 04/12/2026 (accueil, services, Nexus, Coory) :
+    // carré (la zone d'image des cartes portrait est presque carrée) et
+    // 16:9 recadré sur l'accueil. Nouveau nom de fichier à chaque
+    // changement d'image, sinon l'ancienne reste en cache.
+    img: '/projects/synode-agency-v2.png',
+    imgMobile: '/projects/synode-agency-v2-mobile.png',
     synode: true,
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     portrait: true,
